@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Camera,
@@ -26,6 +27,7 @@ import { ConsentGate } from "@/features/privacy/consent-gate";
 import { PayloadInspectorModal } from "@/features/privacy/payload-inspector-modal";
 import { OnboardingWizard } from "@/features/profile/onboarding-wizard";
 import { REALTIME_CONFIG, SCENE_TYPES, type SceneType } from "@/lib/constants";
+import { loadAuthSession, type AuthSession } from "@/lib/auth/client-session";
 import { VARIANTS } from "@/lib/motion/tokens";
 import type {
   BeforeAfterResponse,
@@ -153,6 +155,7 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
 
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [authSession, setAuthSession] = useState<AuthSession | null>(null);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -163,6 +166,7 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
 
   // Load persisted local preferences from IndexedDB
   useEffect(() => {
+    setAuthSession(loadAuthSession());
     void (async () => {
       const savedConsent = await loadConsentState();
       const savedProfile = await loadUserProfile();
@@ -544,6 +548,19 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {authSession ? (
+            <span className="inline-flex min-h-[34px] items-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 font-medium text-emerald-300">
+              {authSession.displayName}
+            </span>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex min-h-[34px] items-center rounded-lg border border-[var(--border-subtle)] px-2.5 font-medium text-[var(--accent-coral)] hover:border-[var(--accent-coral)]"
+            >
+              Sign In (OTP)
+            </Link>
+          )}
+
           <button
             type="button"
             onClick={() => setInspectorOpen(true)}

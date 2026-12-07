@@ -1,6 +1,7 @@
 "use client";
 
 import { INDEXEDDB_CONFIG } from "@/lib/constants";
+import { clearAuthSession } from "@/lib/auth/client-session";
 import type { ConsentState, UserProfile } from "@/lib/safety/schemas";
 
 export const DEFAULT_CONSENT: ConsentState = {
@@ -112,6 +113,7 @@ export async function saveUserProfile(profile: UserProfile): Promise<void> {
  * Deletes all local IndexedDB stores, localStorage keys, and session storage.
  */
 export async function deleteAllLocalData(): Promise<void> {
+  clearAuthSession();
   if (typeof window !== "undefined") {
     if (typeof window.localStorage?.clear === "function") {
       window.localStorage.clear();

@@ -32,6 +32,7 @@ import { StatsCountUp } from "@/components/landing/stats-countup";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { Button } from "@/components/ui/button";
 import { LottieShutterBadge } from "@/components/ui/lottie-shutter-badge";
+import { CameraOtpLogin } from "@/features/auth/camera-otp-login";
 import { useAppContext } from "@/components/providers/app-providers";
 import { VARIANTS, VIEWPORT_ONCE } from "@/lib/motion/tokens";
 
@@ -169,6 +170,11 @@ export default function LandingPage() {
                     {dict.hero.secondaryCta}
                   </Button>
                 </Link>
+                <Link href="/login">
+                  <Button size="lg" variant="secondary">
+                    Sign In (Camera OTP)
+                  </Button>
+                </Link>
               </motion.div>
 
               <motion.div
@@ -184,6 +190,11 @@ export default function LandingPage() {
               <HeroViewfinder />
             </div>
           </div>
+        </section>
+
+        {/* CAMERA OTP QUICK SIGN-IN ON FIRST PAGE */}
+        <section aria-label="Quick Camera OTP Sign In" className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+          <CameraOtpLogin compact redirectOnSuccess="/app" />
         </section>
 
         {/* STATS COUNT-UP STRIP */}

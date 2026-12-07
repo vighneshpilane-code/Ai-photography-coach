@@ -1,17 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Aperture, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { Aperture, Globe, KeyRound, LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { useAppContext } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
+import { clearAuthSession, loadAuthSession, type AuthSession } from "@/lib/auth/client-session";
 import { twMerge } from "tailwind-merge";
 
 export function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme, locale, setLocale, dict } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authSession, setAuthSession] = useState<AuthSession | null>(null);
+
+  useEffect(() => {
+    const sync = () => setAuthSession(loadAuthSession());
+    sync();
+    window.addEventListener("photocoach-auth-change", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("photocoach-auth-change", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   const navLinks = [
     { href: "/", label: dict.nav.home },
@@ -81,6 +94,27 @@ export function Navbar() {
             )}
           </button>
 
+          {authSession ? (
+            <div className="hidden items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300 sm:inline-flex">
+              <span>{authSession.displayName}</span>
+              <button
+                type="button"
+                aria-label="Sign out"
+                onClick={() => clearAuthSession()}
+                className="cursor-pointer rounded p-0.5 text-emerald-200 hover:bg-emerald-500/20"
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <Link href="/login" className="hidden sm:inline-flex">
+              <Button size="sm" variant="glass">
+                <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+                Sign In
+              </Button>
+            </Link>
+          )}
+
           <Link href="/app" className="hidden sm:inline-flex">
             <Button size="sm" magnetic>
               {dict.nav.launchCoach}
@@ -113,6 +147,11 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/login" onClick={() => setMobileOpen(false)}>
+              <Button variant="secondary" className="mt-2 w-full">
+                {authSession ? `Signed in: ${authSession.displayName}` : "Sign In (OTP)"}
+              </Button>
+            </Link>
             <Link href="/app" onClick={() => setMobileOpen(false)}>
               <Button className="mt-2 w-full">{dict.nav.launchCoach}</Button>
             </Link>

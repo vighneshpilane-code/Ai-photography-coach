@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
+import { POST as otpPost } from "@/app/api/auth/otp/route";
 import { POST as beforeAfterPost } from "@/app/api/before-after/route";
 import { POST as coachPost } from "@/app/api/coach/route";
 import { GET as healthGet } from "@/app/api/health/route";
@@ -7,6 +8,7 @@ import { POST as realtimePost } from "@/app/api/realtime/route";
 import {
   createBeforeAfterPostHandler,
   createCoachPostHandler,
+  createOtpPostHandler,
   createRealtimePostHandler,
 } from "@/lib/api/handlers";
 import { PhotographyCoachService, type GeminiGeneratorPort } from "@/lib/gemini/client";
@@ -304,5 +306,57 @@ describe("API Route Integration Tests", () => {
       ),
     );
     expect(baRes.status).toBe(200);
+  });
+
+  it("POST /api/auth/otp issues and verifies stateless OTP challenges", async () => {
+    const sendRes = await otpPost(
+      makeJsonReq(
+        "http://localhost/api/auth/otp",
+        { action: "send", identifier: "camera@example.com" },
+        "10.0.0.15",
+      ),
+    );
+    expect(sendRes.status).toBe(200);
+    const sendJson = await sendRes.json();
+    expect(sendJson.sent).toBe(true);
+    expect(sendJson.demoCode).toMatch(/^\d{6}$/);
+
+    const verifyRes = await otpPost(
+      makeJsonReq(
+        "http://localhost/api/auth/otp",
+        {
+          action: "verify",
+          identifier: "camera@example.com",
+          code: sendJson.demoCode,
+          challengeToken: sendJson.challengeToken,
+        },
+        "10.0.0.15",
+      ),
+    );
+    expect(verifyRes.status).toBe(200);
+    const verifyJson = await verifyRes.json();
+    expect(verifyJson.verified).toBe(true);
+    expect(verifyJson.session.displayName).toBe("camera");
+
+    const badHandler = createOtpPostHandler({ limiter: new SlidingWindowRateLimiter(30) });
+    const badRes = await badHandler(
+      makeJsonReq(
+        "http://localhost/api/auth/otp",
+        {
+          action: "verify",
+          identifier: "camera@example.com",
+          code: "000000",
+          challengeToken: sendJson.challengeToken,
+        },
+        "10.0.0.16",
+      ),
+    );
+    expect(badRes.status).toBe(401);
+
+    // Rate limit and malformed OTP body check
+    const badBodyRes = await badHandler(
+      makeJsonReq("http://localhost/api/auth/otp", { action: "unknown" }, "10.0.0.17"),
+    );
+    expect(badBodyRes.status).toBe(400);
   });
 });
