@@ -21,17 +21,25 @@ export const metadata: Metadata = {
     description:
       "See Your Style. Capture Your Story. Real-time on-device vision + Gemini coaching.",
     type: "website",
-    images: ["/icon.svg"],
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AI Personal Photography Coach viewfinder over golden-hour portrait",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI Personal Photography Coach",
     description: "Real-time posing, lighting, and framing guidance right inside your viewfinder.",
+    images: ["/images/og-image.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080d",
+  themeColor: "#0a0a0f",
   width: "device-width",
   initialScale: 1,
 };

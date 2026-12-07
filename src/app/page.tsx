@@ -7,13 +7,16 @@ import {
   Camera,
   ChevronDown,
   Compass,
+  Cpu,
   Eye,
+  EyeOff,
   GraduationCap,
   Layers,
   Lock,
   Play,
+  ServerOff,
+  ShieldCheck,
   Sliders,
-  Sparkles,
   Sun,
   Users,
   Zap,
@@ -22,8 +25,12 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { HeroViewfinder } from "@/components/landing/hero-viewfinder";
 import { HowItWorksTimeline } from "@/components/landing/how-it-works-timeline";
+import { MasonryGallery } from "@/components/landing/masonry-gallery";
+import { SplitHeadline } from "@/components/landing/split-headline";
+import { StatsCountUp } from "@/components/landing/stats-countup";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { Button } from "@/components/ui/button";
+import { LottieShutterBadge } from "@/components/ui/lottie-shutter-badge";
 import { useAppContext } from "@/components/providers/app-providers";
 import { VARIANTS, VIEWPORT_ONCE } from "@/lib/motion/tokens";
 
@@ -96,7 +103,7 @@ const FAQS = [
   },
   {
     q: "Can judges test it right now without a Gemini API key?",
-    a: "Yes! Visit /demo or click 'Try No-Key Demo'. Built-in sample photography scenes and deterministic on-device CV + coaching work immediately with zero setup.",
+    a: "Yes! Visit /demo or click 'Try No-Key Demo'. Built-in 35mm sample scenes and deterministic on-device CV + coaching work immediately with zero setup.",
   },
   {
     q: "How does it avoid feeling like a slow chatbot?",
@@ -109,12 +116,12 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
 
       <main id="main-content" className="flex-1">
         {/* HERO SECTION */}
-        <section className="mx-auto max-w-7xl px-4 pt-12 pb-20 sm:px-6 lg:pt-20">
+        <section className="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <motion.div
               variants={VARIANTS.staggerContainer}
@@ -126,14 +133,14 @@ export default function LandingPage() {
                 variants={VARIANTS.slideUp}
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-coral)]" aria-hidden="true" />
+                <LottieShutterBadge />
                 {dict.hero.badge}
               </motion.div>
 
-              <motion.h1 variants={VARIANTS.slideUp} className="text-hero font-bold tracking-tight">
-                <span className="block">{dict.hero.titleLine1}</span>
-                <span className="brand-gradient-text block">{dict.hero.titleLine2}</span>
-              </motion.h1>
+              <h1 className="text-hero font-bold tracking-tight">
+                <SplitHeadline text={dict.hero.titleLine1} className="block" />
+                <SplitHeadline text={dict.hero.titleLine2} gradient className="block" />
+              </h1>
 
               <motion.p
                 variants={VARIANTS.slideUp}
@@ -142,10 +149,7 @@ export default function LandingPage() {
                 {dict.hero.subtitle}
               </motion.p>
 
-              <motion.div
-                variants={VARIANTS.slideUp}
-                className="flex flex-wrap items-center gap-3.5"
-              >
+              <motion.div variants={VARIANTS.slideUp} className="flex flex-wrap items-center gap-3.5">
                 <Link href="/app">
                   <Button size="lg" magnetic>
                     <Camera className="h-5 w-5" aria-hidden="true" />
@@ -175,23 +179,11 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* TECH STACK MARQUEE */}
-        <section
-          aria-label="Technology stack"
-          className="overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 py-4"
-        >
-          <div className="marquee-track gap-8 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-            {[...TECH_STACK, ...TECH_STACK].map((item, i) => (
-              <span key={`${item}-${i}`} className="inline-flex items-center gap-3 px-4">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-violet)]" />
-                {item}
-              </span>
-            ))}
-          </div>
-        </section>
+        {/* STATS COUNT-UP STRIP */}
+        <StatsCountUp />
 
         {/* PROBLEM -> SOLUTION */}
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <div className="grid gap-6 md:grid-cols-2">
             <motion.div
               variants={VARIANTS.slideUp}
@@ -203,7 +195,7 @@ export default function LandingPage() {
               <span className="text-xs font-semibold tracking-widest text-rose-400 uppercase">
                 The Problem
               </span>
-              <h2 className="font-display mt-2 text-2xl font-bold">
+              <h2 className="mt-2 font-display text-2xl font-bold">
                 Great moments ruined by invisible lighting & framing traps
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -218,12 +210,12 @@ export default function LandingPage() {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_ONCE}
-              className="glass-card-gradient rounded-3xl p-8"
+              className="glass-card-gradient animated-gradient-border rounded-3xl p-8"
             >
               <span className="text-xs font-semibold tracking-widest text-emerald-400 uppercase">
                 The Solution
               </span>
-              <h2 className="font-display mt-2 text-2xl font-bold">
+              <h2 className="mt-2 font-display text-2xl font-bold">
                 An active viewfinder director that teaches as you shoot
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -276,7 +268,7 @@ export default function LandingPage() {
 
         {/* INTERACTIVE BEFORE/AFTER SHOWCASE */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <div className="glass-card-gradient grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12">
+          <div className="glass-card-gradient animated-gradient-border grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-emerald-400 uppercase">
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -286,16 +278,16 @@ export default function LandingPage() {
                 Drag to inspect real-time retake gains
               </h2>
               <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                Turning 45° toward the window, trimming ceiling headroom, and leveling the horizon
-                lifted this frame from <strong>62/100</strong> to <strong>91/100</strong> on pure
-                technical craft.
+                Turning 45° toward the cafe window, trimming excess headroom, and leveling the
+                horizon lifted this shot from <strong>58/100</strong> to <strong>92/100</strong> on
+                objective technical craft.
               </p>
               <div className="flex flex-wrap gap-2 pt-2 text-xs">
                 <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-medium text-emerald-300">
-                  +14 pts Lighting Balance
+                  +16 pts Lighting Balance
                 </span>
                 <span className="rounded-full bg-violet-500/15 px-3 py-1 font-medium text-violet-300">
-                  +9 pts Thirds & Headroom
+                  +12 pts Thirds & Headroom
                 </span>
               </div>
               <div className="pt-2">
@@ -309,14 +301,82 @@ export default function LandingPage() {
 
             <div className="lg:col-span-7">
               <BeforeAfterSlider
-                beforeSrc="/samples/portrait-backlight-before.svg"
-                afterSrc="/samples/portrait-backlight-after.svg"
+                beforeSrc="/images/before-backlight.jpg"
+                afterSrc="/images/after-balanced.jpg"
+                beforeAlt="Original backlit cafe photo with tilted horizon and excess headroom"
+                afterAlt="Retake turned 45 degrees toward soft window light with rule-of-thirds framing"
                 callouts={[
-                  { xPercent: 32, yPercent: 32, label: "Eyes on upper third" },
+                  { xPercent: 34, yPercent: 30, label: "Eyes on upper third" },
                   { xPercent: 68, yPercent: 52, label: "45° soft window wrap" },
                 ]}
               />
             </div>
+          </div>
+        </section>
+
+        {/* MASONRY PHOTO GALLERY */}
+        <MasonryGallery />
+
+        {/* PRIVACY ARCHITECTURE SECTION */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="glass-card rounded-3xl p-6 sm:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-emerald-400 uppercase">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  Privacy by Architecture
+                </span>
+                <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                  Zero server storage. Ethical guardrails built in.
+                </h2>
+              </div>
+              <Link href="/privacy">
+                <Button variant="secondary" size="sm">
+                  Full Privacy Diagram
+                </Button>
+              </Link>
+            </div>
+
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-white/[0.02] p-5">
+                <Cpu className="h-5 w-5 text-[var(--accent-coral)]" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-sm font-bold">On-Device Offline Mode</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Turn off AI frame sending and coach 100% locally via MediaPipe + Rec. 709 CV math.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-white/[0.02] p-5">
+                <EyeOff className="h-5 w-5 text-[var(--accent-violet)]" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-sm font-bold">EXIF & GPS Scrubbed</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Canvas re-encoding strips camera serials and GPS coordinates before optional cloud
+                  analysis.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-white/[0.02] p-5">
+                <ServerOff className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-sm font-bold">Zero Appearance Judgment</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  System prompts, Zod schemas, and post-response filters block beauty or body
+                  scoring.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TECH STACK MARQUEE */}
+        <section
+          aria-label="Technology stack"
+          className="overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 py-4"
+        >
+          <div className="marquee-track gap-8 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+            {[...TECH_STACK, ...TECH_STACK].map((item, i) => (
+              <span key={`${item}-${i}`} className="inline-flex items-center gap-3 px-4">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-violet)]" />
+                {item}
+              </span>
+            ))}
           </div>
         </section>
 
@@ -355,7 +415,7 @@ export default function LandingPage() {
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-5xl px-4 pt-6 pb-24 text-center sm:px-6">
-          <div className="glass-card-gradient rounded-3xl px-6 py-12 sm:px-12">
+          <div className="glass-card-gradient animated-gradient-border rounded-3xl px-6 py-12 sm:px-12">
             <h2 className="text-section font-bold">Ready to frame your next story?</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
               Launch the live viewfinder studio with your camera, upload a shot, or explore the
@@ -367,9 +427,9 @@ export default function LandingPage() {
                   Open Coach Studio
                 </Button>
               </Link>
-              <Link href="/privacy">
+              <Link href="/demo">
                 <Button size="lg" variant="secondary">
-                  Inspect Privacy Model
+                  Try No-Key Demo
                 </Button>
               </Link>
             </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { MoveHorizontal } from "lucide-react";
+import { CINEMATIC_BLUR_DATA_URL } from "@/lib/images/blur-placeholder";
 
 interface CalloutPin {
   xPercent: number;
@@ -17,6 +19,7 @@ interface BeforeAfterSliderProps {
   beforeLabel?: string;
   afterLabel?: string;
   callouts?: CalloutPin[];
+  showThirdsGrid?: boolean;
 }
 
 export function BeforeAfterSlider({
@@ -27,16 +30,22 @@ export function BeforeAfterSlider({
   beforeLabel = "Before",
   afterLabel = "After Coach",
   callouts = [],
+  showThirdsGrid = true,
 }: BeforeAfterSliderProps) {
-  const [position, setPosition] = useState(52);
+  const [position, setPosition] = useState(50);
 
   return (
     <div className="space-y-3">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-black/40 select-none">
         {/* After image (full base layer) */}
-        <img
+        <Image
           src={afterSrc}
           alt={afterAlt}
+          width={1200}
+          height={900}
+          sizes="(max-width: 1024px) 100vw, 680px"
+          placeholder="blur"
+          blurDataURL={CINEMATIC_BLUR_DATA_URL}
           className="h-full w-full object-cover"
           draggable={false}
         />
@@ -46,15 +55,34 @@ export function BeforeAfterSlider({
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <img
+          <Image
             src={beforeSrc}
             alt={beforeAlt}
+            width={1200}
+            height={900}
+            sizes="(max-width: 1024px) 100vw, 680px"
+            placeholder="blur"
+            blurDataURL={CINEMATIC_BLUR_DATA_URL}
             className="h-full w-full object-cover"
             draggable={false}
           />
         </div>
 
-        {/* Improvement callout pins (visible on the After side) */}
+        {/* Optional Rule-of-Thirds & highlighted focus zone */}
+        {showThirdsGrid ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 300"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+          >
+            <line x1="133.3" y1="0" x2="133.3" y2="300" stroke="white" strokeWidth="0.8" strokeDasharray="4 4" />
+            <line x1="266.6" y1="0" x2="266.6" y2="300" stroke="white" strokeWidth="0.8" strokeDasharray="4 4" />
+            <line x1="0" y1="100" x2="400" y2="100" stroke="white" strokeWidth="0.8" strokeDasharray="4 4" />
+            <line x1="0" y1="200" x2="400" y2="200" stroke="white" strokeWidth="0.8" strokeDasharray="4 4" />
+          </svg>
+        ) : null}
+
+        {/* Improvement callout pins with animated indicator arrows */}
         {callouts.map((pin) => (
           <div
             key={pin.label}
@@ -62,17 +90,17 @@ export function BeforeAfterSlider({
             className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
           >
             <div className="flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-emerald-300 shadow-lg backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              {pin.label}
+              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+              <span>↗ {pin.label}</span>
             </div>
           </div>
         ))}
 
         {/* Labels */}
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-slate-950/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
           {beforeLabel}
         </span>
-        <span className="brand-gradient-bg pointer-events-none absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-semibold text-white shadow">
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full brand-gradient-bg px-3 py-1 text-xs font-semibold text-white shadow">
           {afterLabel}
         </span>
 

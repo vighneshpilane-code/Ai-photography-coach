@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import { ShieldCheck, SlidersHorizontal, Camera, Sparkles } from "lucide-react";
+import { CINEMATIC_BLUR_DATA_URL } from "@/lib/images/blur-placeholder";
 
 const STEPS = [
   {
@@ -12,7 +12,7 @@ const STEPS = [
     desc: "Choose camera, optional mic, and whether downscaled EXIF-stripped frames ever reach Gemini—or stay 100% offline on-device.",
     badge: "Zero Server Storage",
     icon: ShieldCheck,
-    previewImg: "/samples/portrait-backlight-before.svg",
+    previewImg: "/images/before-backlight.jpg",
     overlayText: "EXIF & GPS Stripped • Consent Verified",
   },
   {
@@ -21,8 +21,8 @@ const STEPS = [
     desc: "Pick Beginner plain-English cues or Pro EV/ISO/aperture guidance, plus your visual aesthetic saved only in local IndexedDB.",
     badge: "Personalized",
     icon: SlidersHorizontal,
-    previewImg: "/samples/food-flatlay.svg",
-    overlayText: "Style DNA: Cinematic • Smartphone",
+    previewImg: "/images/food-brunch.jpg",
+    overlayText: "Style DNA: Cinematic • 35mm Prime",
   },
   {
     step: "03",
@@ -30,17 +30,17 @@ const STEPS = [
     desc: "MediaPipe pose skeleton, rule-of-thirds, horizon tilt, and backlight math update at 60fps while Gemini coaches top 3 fixes.",
     badge: "Not a Chatbot",
     icon: Camera,
-    previewImg: "/samples/harsh-noon-street.svg",
-    overlayText: "Action: Step 2 paces into open shade",
+    previewImg: "/images/street-rain.jpg",
+    overlayText: "Action: Drop camera lower to frame neon puddle reflections",
   },
   {
     step: "04",
     title: "Retake & Before/After Delta",
     desc: "Re-shoot with one tap and see objective technical craft gains across lighting, horizon, and framing—never an appearance score.",
-    badge: "+22 pts Technical Craft",
+    badge: "+26 pts Technical Craft",
     icon: Sparkles,
-    previewImg: "/samples/portrait-backlight-after.svg",
-    overlayText: "Lighting +14 pts • Horizon 0.0°",
+    previewImg: "/images/after-balanced.jpg",
+    overlayText: "45° Side Light • Eyes on Upper Third • 0.0° Level",
   },
 ];
 
@@ -52,21 +52,37 @@ export function HowItWorksTimeline() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !sectionRef.current) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".how-step-card");
-      cards.forEach((card, idx) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top center",
-          end: "bottom center",
-          onEnter: () => setActiveIndex(idx),
-          onEnterBack: () => setActiveIndex(idx),
-        });
-      });
-    }, sectionRef);
+    let reverted = false;
+    let cleanupFn: (() => void) | undefined;
 
-    return () => ctx.revert();
+    void (async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (reverted || !sectionRef.current) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      const ctx = gsap.context(() => {
+        const cards = gsap.utils.toArray<HTMLElement>(".how-step-card");
+        cards.forEach((card, idx) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: "top center",
+            end: "bottom center",
+            onEnter: () => setActiveIndex(idx),
+            onEnterBack: () => setActiveIndex(idx),
+          });
+        });
+      }, sectionRef);
+
+      cleanupFn = () => ctx.revert();
+    })();
+
+    return () => {
+      reverted = true;
+      cleanupFn?.();
+    };
   }, []);
 
   const current = STEPS[activeIndex] ?? STEPS[0]!;
@@ -94,7 +110,7 @@ export function HowItWorksTimeline() {
                 onClick={() => setActiveIndex(idx)}
                 className={`how-step-card w-full cursor-pointer rounded-2xl border p-5 text-left transition-all ${
                   isActive
-                    ? "glass-card-gradient border-transparent"
+                    ? "glass-card-gradient animated-gradient-border border-transparent"
                     : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 opacity-75 hover:opacity-100"
                 }`}
               >
@@ -129,9 +145,14 @@ export function HowItWorksTimeline() {
         <div className="lg:col-span-6">
           <div className="glass-card-gradient sticky top-24 overflow-hidden rounded-3xl p-4">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-950">
-              <img
+              <Image
                 src={current.previewImg}
                 alt={current.title}
+                width={1200}
+                height={900}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                placeholder="blur"
+                blurDataURL={CINEMATIC_BLUR_DATA_URL}
                 className="h-full w-full object-cover transition-opacity duration-300"
               />
               <div className="absolute top-3 left-3 rounded-full bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">

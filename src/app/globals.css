@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark-first cinematic palette */
-  --bg-canvas: #07080d;
-  --bg-elevated: #0e111a;
-  --bg-glass: rgba(16, 20, 32, 0.72);
-  --bg-glass-strong: rgba(14, 17, 28, 0.88);
+  /* Dark-first cinematic Leica/Apple-grade palette */
+  --bg-canvas: #0a0a0f;
+  --bg-elevated: #11121a;
+  --bg-glass: rgba(16, 17, 26, 0.72);
+  --bg-glass-strong: rgba(10, 10, 15, 0.88);
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
 
-  --text-primary: #f6f7fb;
-  --text-secondary: #b4bcd0;
-  --text-muted: #7c859e;
+  --text-primary: #f7f8fc;
+  --text-secondary: #b6bdd1;
+  --text-muted: #7d859e;
 
-  /* Coral -> Violet -> Blue signature gradient */
-  --accent-coral: #ff6b6b;
-  --accent-violet: #8b5cf6;
-  --accent-blue: #3b82f6;
+  /* Coral (#FF7A6B) -> Violet (#9B5CFF) -> Blue (#4C8DFF) */
+  --accent-coral: #ff7a6b;
+  --accent-violet: #9b5cff;
+  --accent-blue: #4c8dff;
   --accent-emerald: #10b981;
   --accent-amber: #f59e0b;
 
@@ -89,16 +89,55 @@ h4,
   line-height: 1.14;
 }
 
-/* Subtle aurora background */
+/* Subtle aurora + warm coral/violet light-leak glow */
 .aurora-bg {
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(60% 45% at 15% 15%, rgba(255, 107, 107, 0.14), transparent 70%),
-    radial-gradient(50% 45% at 85% 20%, rgba(139, 92, 246, 0.16), transparent 70%),
-    radial-gradient(55% 45% at 50% 88%, rgba(59, 130, 246, 0.14), transparent 70%);
+    radial-gradient(58% 45% at 14% 12%, rgba(255, 122, 107, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 86% 18%, rgba(155, 92, 255, 0.18), transparent 70%),
+    radial-gradient(55% 45% at 52% 88%, rgba(76, 141, 255, 0.15), transparent 70%);
+}
+
+/* Ken Burns subtle ambient hover motion on gallery frames */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.gallery-ken-burns:hover img {
+  animation: kenBurns 6s ease-out forwards;
+}
+
+/* Animated rotating gradient border accent */
+@keyframes borderShimmer {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(22deg);
+  }
+}
+
+.animated-gradient-border::before {
+  animation: borderShimmer 5s ease-in-out infinite alternate;
+}
+
+/* Optical lens-flare accent */
+.lens-flare {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 122, 107, 0.36) 0%,
+    rgba(155, 92, 255, 0.18) 38%,
+    transparent 70%
+  );
+  filter: blur(28px);
 }
 
 /* Very subtle film grain overlay */

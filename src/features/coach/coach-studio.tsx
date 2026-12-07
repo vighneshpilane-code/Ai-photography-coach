@@ -58,32 +58,32 @@ const SAMPLE_PRESETS = [
   {
     id: "backlight",
     label: "Backlit Portrait",
-    src: "/samples/portrait-backlight-before.svg",
-    retakeSrc: "/samples/portrait-backlight-after.svg",
+    src: "/images/before-backlight.jpg",
+    retakeSrc: "/images/after-balanced.jpg",
     sceneType: "portrait" as SceneType,
     tiltDeg: 3.4,
   },
   {
-    id: "noon",
-    label: "Harsh Noon Street",
-    src: "/samples/harsh-noon-street.svg",
-    retakeSrc: "/samples/portrait-backlight-after.svg",
+    id: "street",
+    label: "Neon Rain Street",
+    src: "/images/street-rain.jpg",
+    retakeSrc: "/images/hero-rooftop.jpg",
     sceneType: "street" as SceneType,
-    tiltDeg: -3.2,
+    tiltDeg: -2.9,
   },
   {
     id: "food",
     label: "Cafe Food Flatlay",
-    src: "/samples/food-flatlay.svg",
-    retakeSrc: "/samples/food-flatlay.svg",
+    src: "/images/food-brunch.jpg",
+    retakeSrc: "/images/food-brunch.jpg",
     sceneType: "food" as SceneType,
     tiltDeg: 0.4,
   },
   {
     id: "travel",
-    label: "Low-Light Alley",
-    src: "/samples/low-light-travel.svg",
-    retakeSrc: "/samples/low-light-travel.svg",
+    label: "Sunrise Ridge Vista",
+    src: "/images/travel-mountain.jpg",
+    retakeSrc: "/images/travel-mountain.jpg",
     sceneType: "travel" as SceneType,
     tiltDeg: 1.1,
   },
@@ -131,7 +131,7 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
   const [selectedScene, setSelectedScene] = useState<SceneType>("portrait");
 
   const [previewSrc, setPreviewSrc] = useState<string>(
-    initialDemoSample ? "/samples/portrait-backlight-before.svg" : "",
+    initialDemoSample ? "/images/before-backlight.jpg" : "",
   );
   const [currentPayload, setCurrentPayload] = useState<ImagePayload | null>(null);
   const [currentTelemetry, setCurrentTelemetry] = useState<ClientTelemetry | null>(null);
