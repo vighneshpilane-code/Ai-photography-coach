@@ -6,6 +6,7 @@ import {
   Camera,
   CameraOff,
   Eye,
+  Film,
   Grid,
   ImagePlus,
   Lock,
@@ -20,6 +21,7 @@ import { useAppContext } from "@/components/providers/app-providers";
 import { CameraHudCanvas, type GridMode } from "@/features/capture/camera-hud-canvas";
 import { BeforeAfterPanel } from "@/features/coach/before-after-panel";
 import { CoachingPanel } from "@/features/coach/coaching-panel";
+import { CreativeSuite } from "@/features/editor/creative-suite";
 import { ConsentGate } from "@/features/privacy/consent-gate";
 import { PayloadInspectorModal } from "@/features/privacy/payload-inspector-modal";
 import { OnboardingWizard } from "@/features/profile/onboarding-wizard";
@@ -52,7 +54,7 @@ import {
   buildOnDeviceRealtimeTip,
 } from "@/lib/vision/signal-analysis";
 
-type StudioStep = "consent" | "onboarding" | "studio" | "before-after";
+type StudioStep = "consent" | "onboarding" | "studio" | "creative" | "before-after";
 
 const SAMPLE_PRESETS = [
   {
@@ -770,6 +772,13 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
                       </label>
                     )}
 
+                    {beforeShot ? (
+                      <Button variant="glass" onClick={() => setStep("creative")}>
+                        <Film className="h-4 w-4" aria-hidden="true" />
+                        Edit &amp; Animate
+                      </Button>
+                    ) : null}
+
                     {/* Retake & Compare CTA once initial shot has been coached */}
                     {beforeShot ? (
                       captureMode === "camera" && cameraActive ? (
@@ -862,6 +871,27 @@ export function CoachStudio({ initialDemoSample }: { initialDemoSample?: boolean
                 }}
               />
             </div>
+          </motion.div>
+        ) : null}
+
+        {step === "creative" ? (
+          <motion.div
+            key="creative"
+            variants={VARIANTS.fadeIn}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <Button variant="secondary" size="sm" onClick={() => setStep("studio")}>
+                ← Back to Viewfinder
+              </Button>
+            </div>
+            <CreativeSuite
+              initialImageSrc={previewSrc || "/images/hero-rooftop.jpg"}
+              telemetry={currentTelemetry}
+            />
           </motion.div>
         ) : null}
 

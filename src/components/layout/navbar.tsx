@@ -16,6 +16,7 @@ export function Navbar() {
   const navLinks = [
     { href: "/", label: dict.nav.home },
     { href: "/demo", label: dict.nav.demo },
+    { href: "/editor", label: "Edit & Animate" },
     { href: "/privacy", label: dict.nav.privacy },
     { href: "/about", label: dict.nav.about },
   ];

@@ -28,6 +28,9 @@ export function Footer() {
           <Link href="/demo" className="hover:text-[var(--text-primary)]">
             No-Key Demo
           </Link>
+          <Link href="/editor" className="hover:text-[var(--text-primary)]">
+            Edit &amp; Animate
+          </Link>
           <Link href="/privacy" className="hover:text-[var(--text-primary)]">
             Privacy Architecture
           </Link>

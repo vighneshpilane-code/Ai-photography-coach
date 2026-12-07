@@ -76,10 +76,14 @@ if (typeof HTMLCanvasElement !== "undefined") {
     fillRect: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
+    scale: vi.fn(),
     fillText: vi.fn(),
     setLineDash: vi.fn(),
     strokeRect: vi.fn(),
+    rect: vi.fn(),
     drawImage: vi.fn(),
+    putImageData: vi.fn(),
+    createRadialGradient: vi.fn().mockReturnValue({ addColorStop: vi.fn() }),
     getImageData: vi.fn().mockImplementation((_x: number, _y: number, w = 160, h = 120) => {
       const data = new Uint8ClampedArray(w * h * 4);
       for (let i = 0; i < w * h; i++) {

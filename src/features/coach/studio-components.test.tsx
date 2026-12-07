@@ -298,6 +298,16 @@ describe("Studio Feature Components", () => {
       expect(screen.getByText(/#1 Next Move/i)).toBeInTheDocument();
     });
 
+    // Open Edit & Animate creative lab and return to viewfinder
+    fireEvent.click(screen.getByRole("button", { name: /Edit & Animate/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Back to Viewfinder/i })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Back to Viewfinder/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Backlit Portrait/i })).toBeInTheDocument();
+    });
+
     // Upload a file via file input
     const uploadInputs = document.querySelectorAll('input[type="file"]');
     const firstInput = uploadInputs[0] as HTMLInputElement;

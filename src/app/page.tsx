@@ -17,6 +17,7 @@ import {
   ServerOff,
   ShieldCheck,
   Sliders,
+  Sparkles,
   Sun,
   Users,
   Zap,
@@ -75,6 +76,12 @@ const BENTO_FEATURES = [
     icon: Layers,
     title: "Objective Before / After",
     desc: "Re-shoot and compare framing, horizon, and lighting gains—never an attractiveness or beauty score.",
+    span: "md:col-span-1",
+  },
+  {
+    icon: Sparkles,
+    title: "Client Photo Editor & Animator",
+    desc: "Apply 35mm film grades, AI Auto-Fix, Ken Burns, bokeh, or light leaks and export .webm right in your browser.",
     span: "md:col-span-1",
   },
 ];
