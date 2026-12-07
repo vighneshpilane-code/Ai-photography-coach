@@ -1,0 +1,9 @@
+node -e '
+const fs = require("fs");
+const msg = fs.readFileSync(process.argv[1], "utf8").trim();
+const re = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?: .+/;
+if (!re.test(msg)) {
+  console.error("Invalid commit message. Follow Conventional Commits (e.g. feat: add pose overlay)");
+  process.exit(1);
+}
+' "$1"

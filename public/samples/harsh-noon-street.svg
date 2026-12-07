@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="noonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#dbeafe" />
+      <stop offset="100%" stop-color="#93c5fd" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#noonSky)" />
+  <!-- Harsh white sunlit pavement & tilted street -->
+  <polygon points="0,330 800,380 800,600 0,600" fill="#e2e8f0" />
+  <!-- Deep harsh overhead shadows -->
+  <rect x="90" y="130" width="140" height="240" fill="#1e293b" />
+  <rect x="540" y="90" width="180" height="300" fill="#334155" />
+  <ellipse cx="420" cy="490" rx="95" ry="25" fill="#0f172a" />
+  <!-- Subject squinting under overhead glare -->
+  <rect x="385" y="280" width="70" height="190" rx="18" fill="#1e293b" />
+  <circle cx="420" cy="240" r="38" fill="#f8d8be" />
+  <ellipse cx="420" cy="245" rx="34" ry="18" fill="#0f172a" opacity="0.45" />
+</svg>

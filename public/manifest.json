@@ -1,0 +1,17 @@
+{
+  "name": "AI Personal Photography Coach",
+  "short_name": "PhotoCoach AI",
+  "description": "See Your Style. Capture Your Story. Real-time privacy-first photography coaching.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#07080d",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
